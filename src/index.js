@@ -2,6 +2,8 @@ import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import pool from './config/db.js'
+import userRoutes from './routes/userRoutes.js'
+import { errorHandling } from './middlewares/errorHandler.js'
 
 dotenv.config()
 const app = express()
@@ -12,9 +14,9 @@ app.use(express.json())
 const PORT = process.env.PORT || 3000
 
 
-//Routes
+app.use('/api', userRoutes)
 
-//Error handling middleware
+app.use(errorHandling)
 
 app.get('/', async(req, res) => {
   const result = await pool.query("SELECT current_database()");
