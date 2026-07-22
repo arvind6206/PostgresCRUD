@@ -1,17 +1,27 @@
 import express from 'express'
-import db from './db.js'
+import cors from 'cors'
+import dotenv from 'dotenv'
+import pool from './config/db.js'
 
+dotenv.config()
 const app = express()
 
+app.use(cors())
+
+app.use(express.json())
+const PORT = process.env.PORT || 3000
+
+
+//Routes
+
+//Error handling middleware
+
 app.get('/', async(req, res) => {
-    try {
-        const result = await db.query('SELECT * from users')
-        res.json(result.rows)
-    } catch (error) {
-        console.log(error)
-    }
+  const result = await pool.query("SELECT current_database()");
+  res.send(`The database name is : ${result.rows[0].current_database}`)
 })
 
-app.listen(3000, () => {
-  console.log('Server is running on port 3000');
+
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
 });

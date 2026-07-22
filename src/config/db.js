@@ -1,12 +1,18 @@
-import {Pool} from 'pg'
+import pkg from 'pg'
+import dotenv from 'dotenv'
+const { Pool } = pkg
+dotenv.config()
+
 
 const pool = new Pool({
-    user: 'postgres',
-    password: 'MyNewPassword123',
-    host: 'localhost',
-    port: 5432,
-    database: 'practice_db'
+    user: process.env.DB_USER,
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_DATABASE,
 })
 
-
+pool.on("connect", () => {
+    console.log("Connection pool established with Database")
+})
 export default pool
