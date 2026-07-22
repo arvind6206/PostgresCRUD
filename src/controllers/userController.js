@@ -1,6 +1,6 @@
 import { createUserService, deleteUserService, getAllUsersService, getUserByIdService, updateUserService } from "../models/userModel.js"
 
-const handleResponse = (req, res, message, data = null) => {
+const handleResponse = (res, status, message, data = null) => {
     res.status(status).json({
         status,
         message,
@@ -14,7 +14,7 @@ export const createUser = async(req, res, next) => {
         const newUser = await createUserService(name, email)
         handleResponse(res, 201, "User created successfully", newUser)
     } catch (error) {
-        next(err)
+        next(error)
     }
 }
 
@@ -23,7 +23,7 @@ export const getAllUsers = async(req, res, next) => {
         const users = await getAllUsersService()
         handleResponse(res, 200, "User fetched successfully", users)
     } catch (error) {
-        next(err)
+        next(error)
     }
 }
 
@@ -35,7 +35,7 @@ export const getUserById = async(req, res, next) => {
         }
         handleResponse(res, 200, "User fetched successfully", user)
     } catch (error) {
-        next(err)
+        next(error)
     }
 }
 
@@ -48,7 +48,7 @@ export const updateUser = async(req, res, next) => {
         }
         handleResponse(res, 200, "User updated successfully", updatedUser)
     } catch (error) {
-        next(err)
+        next(error)
     }
 }
 
@@ -60,6 +60,6 @@ export const deleteUser = async(req, res, next) => {
         }
         handleResponse(res, 200, "User deleted successfully", deleteUser)
     } catch (error) {
-        next(err)
+        next(error)
     }
 }
